@@ -100,6 +100,6 @@ public class Json5RewriteTests
                 reconnectSeconds: 120 // Seat kept after a drop.
               }
             }
-            """, Json5Rewrite.Of(text, Json5Rewrite.Pretty));
+            """.ReplaceLineEndings("\n"), Json5Rewrite.Of(text, Json5Rewrite.Pretty));
     }
 }

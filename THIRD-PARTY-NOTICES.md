@@ -16,8 +16,9 @@ The demo uses these components, restored from nuget.org. Each keeps its own lice
 | MicroCom.Runtime | 0.11.7 | Nikita Tsukanov | MIT |
 | Tmds.DBus.Protocol | 0.94.1 | Tom Deseyn | MIT |
 
-The native libraries of SkiaSharp and HarfBuzzSharp, GregsEx, and the grammars in TextMateSharp.Grammars contain work
-by others. Their notices are in those packages.
+The native libraries of SkiaSharp and HarfBuzzSharp, and GregsEx, contain work by others, as does the .NET runtime in a
+self-contained build. Their notices are in those packages, and the downloadable build has copies in `notices/`.
+TextMateSharp.Grammars holds grammars written by others; its package carries no notice files.
 
 The JSON5 grammar in `src/Vellum.Json5.Demo/Grammar/` is MIT licensed: see the license beside it.
 

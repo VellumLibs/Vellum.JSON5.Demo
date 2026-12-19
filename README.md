@@ -4,6 +4,11 @@ A desktop app that opens, highlights, edits and saves JSON5 and JSON files. It d
 [Vellum.JSON5](https://www.nuget.org/packages/Vellum.Json5), a JSON5 library for .NET, and uses it as its NuGet
 package, as any other program would.
 
+## Download
+
+A Windows x64 build, which does not need .NET installed, is on the
+[releases page](https://github.com/VellumLibs/Vellum.JSON5.Demo/releases).
+
 ## Build, test and run
 
 Needs the .NET 10 SDK.
@@ -65,6 +70,10 @@ To open a file at the start, add it after `--`. Without one, the app shows a tou
 | `src/Vellum.Json5.Demo/Json5CommentFiles.cs` | Comments kept apart from the data |
 | `src/Vellum.Json5.Demo/Grammar/` | The TextMate grammar used for highlighting |
 | `docs/` | The library's manual, also under **Help > Manual** |
+
+## Problems and questions
+
+Report problems with the demo or the library in [issues](https://github.com/VellumLibs/Vellum.JSON5.Demo/issues).
 
 ## License
 
