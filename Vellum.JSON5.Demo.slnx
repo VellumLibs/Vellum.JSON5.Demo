@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vellum.Json5.Demo/Vellum.Json5.Demo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Vellum.Json5.Demo.Tests/Vellum.Json5.Demo.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,26 @@
+// Game server settings, edited by hand over the years.
+{
+  name: 'north-eu-1', // Shown in the lobby.
+  maxPlayers: 64, // Hard limit of the map.
+  tickRate: 30, /* Per second. */
+  spawn: {x: 120, y: 64, z: -8}, // Default spawn point.
+  // Ports the server listens on.
+  ports: [27015, 27016, 27017, 27018, 27019, 27020, 27021, 27022, 27023, 27024, 27025, 27026, 27027, 27028, 27029, 27030, 27031, 27032],
+  maps: ['harbor', 'quarry', 'lighthouse'],
+  rotation: [
+    {map: 'harbor', minutes: 20},
+    {map: 'quarry', minutes: 15},
+    {map: 'lighthouse', minutes: 25},
+  ],
+  admins: [
+    'ada', // Owner.
+    'grace',
+    'linus', /* On leave until spring. */
+  ],
+  motd: 'Welcome! Be kind, and report cheaters with /report.', // Message of the day.
+  limits: {
+    chat: 5, // Messages per 10 seconds.
+    votes: 1, // Map votes per round.
+    reconnectSeconds: 120, // Seat kept after a drop.
+  },
+}

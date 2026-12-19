@@ -1,0 +1,2 @@
+# Samples show exact bytes (BOM, line endings): never convert them.
+samples/** -text

@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Rathinosk(TM) Entertainment. -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- MIT License: See LICENSE.md in the root of the repository. -->
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Vellum.Json5.Demo.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+  </Application.Styles>
+</Application>

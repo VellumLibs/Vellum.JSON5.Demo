@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <IsPackable>false</IsPackable>
+    <ApplicationIcon>Assets/Vellum.JSON5-V.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
+    <PackageReference Include="AvaloniaEdit.TextMate" Version="12.0.0" />
+    <!-- Later than AvaloniaEdit.TextMate asks for. 2.0.3 gives wrong colors (see SharedGrammarTests); 3.x has a newer engine. -->
+    <PackageReference Include="TextMateSharp" Version="3.0.1" />
+    <PackageReference Include="TextMateSharp.Grammars" Version="3.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The package in packages/; see nuget.config. -->
+    <PackageReference Include="Vellum.Json5" Version="[2.0.0]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Grammar/vellum-json5.tmLanguage.json" LogicalName="vellum-json5.tmLanguage.json" />
+    <EmbeddedResource Include="../../samples/*.json5" LogicalName="samples/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="Assets/**" />
+  </ItemGroup>
+
+  <!-- What Help refers to goes beside the app. -->
+  <ItemGroup>
+    <None Include="../../LICENSE.md;../../THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../packages/LICENSE.md" Link="packages/LICENSE.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/*.pdf" Link="docs/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

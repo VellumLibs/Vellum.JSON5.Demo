@@ -1,0 +1,20 @@
+// Settings for the sample server.
+/* Edited by hand; keep it tidy. */
+{ // Connection settings.
+  // The host name to bind to.
+  host: 'localhost', // Loopback only.
+  port /* TCP */ : 0x1F90,
+  retries: /* at most */ 3,
+  timeout: 30 /* seconds */,
+  tags: [
+    'alpha', /* first */ 'beta',
+    // More tags go here.
+  ],
+  /*
+    Optional settings. A block comment
+    can span several lines.
+  */
+  proxy: null, // none yet
+  extra: { /* nothing yet */ },
+} // End of settings.
+// Generated file: do not ship.

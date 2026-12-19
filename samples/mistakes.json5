@@ -1,0 +1,14 @@
+// Each line marked "wrong" should show something highlighted as an error.
+{
+  octal: 010,                 // wrong: leading zero
+  noDigits: 0x,               // wrong: hexadecimal without digits
+  point: .,                   // wrong: a lone point
+  word: undefined,            // wrong: not a JSON5 literal
+  capital: True,              // wrong: literals are lower case
+  multi-word: 1,              // wrong: not a name
+  10twenty: 1,                // wrong: names cannot start with a digit
+  digitEscape: '\1',          // wrong: no digit escapes
+  shortEscape: '\x4',         // wrong: needs two digits
+  solidus: 1 / 2,             // wrong: not an operator
+  open: 'no closing quote,
+}

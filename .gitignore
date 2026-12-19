@@ -1,0 +1,14 @@
+# Build output and scratch space
+.output/
+.scratch/
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Pre-emptive blocking of agent and assistant files
+CLAUDE.md
+AGENTS.md
+.claude/
+.gemini/

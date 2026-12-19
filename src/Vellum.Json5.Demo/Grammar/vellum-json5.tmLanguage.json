@@ -1,0 +1,234 @@
+{
+  "name": "Vellum JSON5",
+  "scopeName": "source.vellum.json5",
+  "patterns": [
+    { "include": "#value" },
+    { "include": "#stray" }
+  ],
+  "repository": {
+    "value": {
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#object" },
+        { "include": "#array" },
+        { "include": "#string" },
+        { "include": "#number" },
+        { "include": "#constant" },
+        { "include": "#invalid-word" }
+      ]
+    },
+    "invalid-word": {
+      "name": "invalid.illegal.token.vellum.json5",
+      "match": "[^\\t\\n\\x{0B}\\f\\r\\p{Zs}\\x{2028}\\x{2029}\\x{FEFF},:\\[\\]{}\"'/]+|/"
+    },
+    "stray": {
+      "name": "invalid.illegal.punctuation.vellum.json5",
+      "match": "[\\]},:]"
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.vellum.json5",
+          "match": "//[^\\n\\x{2028}\\x{2029}]*"
+        },
+        {
+          "name": "comment.block.vellum.json5",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "object": {
+      "name": "meta.structure.dictionary.vellum.json5",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.dictionary.begin.vellum.json5" }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.dictionary.end.vellum.json5" }
+      },
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#member-name" },
+        { "include": "#member-value" },
+        {
+          "name": "punctuation.separator.dictionary.pair.vellum.json5",
+          "match": ","
+        },
+        { "include": "#invalid-word" },
+        {
+          "name": "invalid.illegal.punctuation.vellum.json5",
+          "match": "[\\[\\]]"
+        }
+      ]
+    },
+    "member-name": {
+      "patterns": [
+        {
+          "name": "support.type.property-name.quoted.double.vellum.json5",
+          "begin": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.vellum.json5" }
+          },
+          "end": "(\")|(\\n)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.string.end.vellum.json5" },
+            "2": { "name": "invalid.illegal.unterminated-string.vellum.json5" }
+          },
+          "patterns": [
+            { "include": "#string-escape" }
+          ]
+        },
+        {
+          "name": "support.type.property-name.quoted.single.vellum.json5",
+          "begin": "'",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.vellum.json5" }
+          },
+          "end": "(')|(\\n)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.string.end.vellum.json5" },
+            "2": { "name": "invalid.illegal.unterminated-string.vellum.json5" }
+          },
+          "patterns": [
+            { "include": "#string-escape" }
+          ]
+        },
+        {
+          "name": "support.type.property-name.unquoted.vellum.json5",
+          "match": "(?:(?![\\x{10000}-\\x{10FFFF}])[\\p{L}\\p{Nl}$_]|\\\\u[0-9a-fA-F]{4})(?:(?![\\x{10000}-\\x{10FFFF}])[\\p{L}\\p{Nl}\\p{Mn}\\p{Mc}\\p{Nd}\\p{Pc}$_\\x{200C}\\x{200D}]|\\\\u[0-9a-fA-F]{4})*(?![^\\t\\n\\x{0B}\\f\\r\\p{Zs}\\x{2028}\\x{2029}\\x{FEFF},:\\[\\]{}\"'/])"
+        }
+      ]
+    },
+    "member-value": {
+      "begin": ":",
+      "beginCaptures": {
+        "0": { "name": "punctuation.separator.dictionary.key-value.vellum.json5" }
+      },
+      "end": "(,)|(?=\\})",
+      "endCaptures": {
+        "1": { "name": "punctuation.separator.dictionary.pair.vellum.json5" }
+      },
+      "patterns": [
+        { "include": "#value" },
+        {
+          "name": "invalid.illegal.punctuation.vellum.json5",
+          "match": "[\\]:]"
+        }
+      ]
+    },
+    "array": {
+      "name": "meta.structure.array.vellum.json5",
+      "begin": "\\[",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.array.begin.vellum.json5" }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.array.end.vellum.json5" }
+      },
+      "patterns": [
+        {
+          "name": "punctuation.separator.array.vellum.json5",
+          "match": ","
+        },
+        { "include": "#value" },
+        {
+          "name": "invalid.illegal.punctuation.vellum.json5",
+          "match": "[}:]"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.vellum.json5",
+          "begin": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.vellum.json5" }
+          },
+          "end": "(\")|(\\n)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.string.end.vellum.json5" },
+            "2": { "name": "invalid.illegal.unterminated-string.vellum.json5" }
+          },
+          "patterns": [
+            { "include": "#string-escape" }
+          ]
+        },
+        {
+          "name": "string.quoted.single.vellum.json5",
+          "begin": "'",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.vellum.json5" }
+          },
+          "end": "(')|(\\n)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.string.end.vellum.json5" },
+            "2": { "name": "invalid.illegal.unterminated-string.vellum.json5" }
+          },
+          "patterns": [
+            { "include": "#string-escape" }
+          ]
+        }
+      ]
+    },
+    "string-escape": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.line-continuation.vellum.json5",
+          "match": "\\\\(?:\\r\\n|\\r|\\n|\\x{2028}|\\x{2029})"
+        },
+        {
+          "name": "constant.character.escape.vellum.json5",
+          "match": "\\\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|0(?![0-9]))"
+        },
+        {
+          "name": "invalid.illegal.escape.vellum.json5",
+          "match": "\\\\[xu0-9]"
+        },
+        {
+          "name": "constant.character.escape.vellum.json5",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.vellum.json5",
+          "match": "[+-]?0[xX][0-9a-fA-F]+(?![^\\t\\n\\x{0B}\\f\\r\\p{Zs}\\x{2028}\\x{2029}\\x{FEFF},:\\[\\]{}\"'/])"
+        },
+        {
+          "name": "constant.numeric.special.vellum.json5",
+          "match": "[+-]?(?:Infinity|NaN)(?![^\\t\\n\\x{0B}\\f\\r\\p{Zs}\\x{2028}\\x{2029}\\x{FEFF},:\\[\\]{}\"'/])"
+        },
+        {
+          "name": "constant.numeric.float.vellum.json5",
+          "match": "[+-]?(?:(?:0|[1-9][0-9]*)\\.[0-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?(?![^\\t\\n\\x{0B}\\f\\r\\p{Zs}\\x{2028}\\x{2029}\\x{FEFF},:\\[\\]{}\"'/])"
+        },
+        {
+          "name": "constant.numeric.integer.vellum.json5",
+          "match": "[+-]?(?:0|[1-9][0-9]*)(?:[eE][+-]?[0-9]+)?(?![^\\t\\n\\x{0B}\\f\\r\\p{Zs}\\x{2028}\\x{2029}\\x{FEFF},:\\[\\]{}\"'/])"
+        }
+      ]
+    },
+    "constant": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.true.vellum.json5",
+          "match": "true(?![^\\t\\n\\x{0B}\\f\\r\\p{Zs}\\x{2028}\\x{2029}\\x{FEFF},:\\[\\]{}\"'/])"
+        },
+        {
+          "name": "constant.language.boolean.false.vellum.json5",
+          "match": "false(?![^\\t\\n\\x{0B}\\f\\r\\p{Zs}\\x{2028}\\x{2029}\\x{FEFF},:\\[\\]{}\"'/])"
+        },
+        {
+          "name": "constant.language.null.vellum.json5",
+          "match": "null(?![^\\t\\n\\x{0B}\\f\\r\\p{Zs}\\x{2028}\\x{2029}\\x{FEFF},:\\[\\]{}\"'/])"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+// Strings and names: everything in this file is valid.
+{
+  "double": "it's",
+  'single': 'say "hi"',
+  $dollar_and_underscore: 1,
+  ümlaut: 2,
+  abc: 3,
+  true: 'reserved words are names too',
+  keyOnItsOwnLine
+    /* with a comment before the colon */
+    : 4,
+  escapes: '\b\f\n\r\t\v\0 \x41 A \/ \A \' \"',
+  emoji: '🎼 🎼',
+  nested: { list: [[], {}, [{ a: [1] }]] },
+}
