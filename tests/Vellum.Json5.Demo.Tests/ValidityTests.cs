@@ -26,13 +26,15 @@ public sealed class ValidityTests : IDisposable
         var window = new MainWindow();
         window.Show();
         await window.OpenFileAsync(path);
+        await window.ScanTask;
         Dispatcher.UIThread.RunJobs();
 
         TextBlock validity = window.FindControl<TextBlock>("Validity")!;
-        Assert.Equal("Line 2, column 3: Expected ',' or ']'.", validity.Text);
+        Assert.Equal("Line 2, column 3: A comma is missing. Add ',' after '2'.", validity.Text);
 
         TextEditor editor = window.FindControl<TextEditor>("Editor")!;
         editor.Document.Text = "[1, 2]";
+        await window.ScanTask;
         Dispatcher.UIThread.RunJobs();
         Assert.Equal("Valid JSON5", validity.Text);
 

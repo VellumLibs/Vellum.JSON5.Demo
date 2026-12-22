@@ -24,7 +24,7 @@ internal static class About
     public static async Task OpenManualAsync(Window owner)
     {
         string folder = Path.Combine(AppContext.BaseDirectory, "docs");
-        string? manual = Directory.Exists(folder) ? Directory.EnumerateFiles(folder, "*Manual.pdf").FirstOrDefault() : null;
+        string? manual = Directory.Exists(folder) ? Directory.EnumerateFiles(folder, "*Manual.pdf").OrderDescending().FirstOrDefault() : null;
 
         if (manual is null || !await owner.Launcher.LaunchFileInfoAsync(new FileInfo(manual)))
         {

@@ -11,4 +11,5 @@
   shortEscape: '\x4',         // wrong: needs two digits
   solidus: 1 / 2,             // wrong: not an operator
   open: 'no closing quote,
+  commas: {a: 1 b: 2 c: 3}  // wrong: two commas missing, each listed
 }

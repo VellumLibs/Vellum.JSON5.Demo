@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <!-- The package in packages/; see nuget.config. -->
-    <PackageReference Include="Vellum.Json5" Version="[2.0.0]" />
+    <PackageReference Include="Vellum.Json5" Version="[2.1.0]" />
   </ItemGroup>
 
   <ItemGroup>

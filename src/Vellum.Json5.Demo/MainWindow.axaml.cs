@@ -38,7 +38,11 @@ public sealed partial class MainWindow : Window
     private readonly TextBlock _position;
     private EditedDocument _edited = null!;
     private string? _sample;
-    private int? _errorOffset;
+    private readonly ListBox _problemList;
+    private readonly Border _problemPanel;
+    private ProblemUnderline _underline = null!;
+    private Json5Problems _problems = Json5Problems.None;
+    private CancellationTokenSource? _scanCancel;
     private Json5File _file = new("", HasByteOrderMark: false);
     private string? _path;
     private bool _closeConfirmed;
@@ -51,6 +55,10 @@ public sealed partial class MainWindow : Window
         _validity = this.FindControl<TextBlock>("Validity")!;
 
         _saveState = this.FindControl<Ellipse>("SaveState")!;
+        _problemList = this.FindControl<ListBox>("Problems")!;
+        _problemPanel = this.FindControl<Border>("ProblemPanel")!;
+        _problemList.SelectionChanged += (_, _) => GoToSelectedProblem(focusEditor: false);
+        _problemList.Tapped += (_, _) => GoToSelectedProblem(focusEditor: true);
 
         var options = new Json5GrammarOptions();
         _editor.InstallTextMate(options).SetGrammar(Json5GrammarOptions.ScopeName);
@@ -112,10 +120,13 @@ public sealed partial class MainWindow : Window
         // A new document starts with an empty undo history, so Undo cannot bring back the previous file.
         _edited = new EditedDocument(file.Text, saved);
         _edited.ModifiedChanged += (_, _) => UpdateTitle();
-        _edited.Document.TextChanged += (_, _) => UpdateValidity();
+        _edited.Document.TextChanged += (_, _) => ScheduleScan(ScanDelay);
+        _editor.TextArea.TextView.BackgroundRenderers.Remove(_underline);
+        _underline = new ProblemUnderline(_edited.Document);
+        _editor.TextArea.TextView.BackgroundRenderers.Add(_underline);
         _editor.Document = _edited.Document;
         UpdateTitle();
-        UpdateValidity();
+        ScheduleScan(TimeSpan.Zero);
         UpdatePosition();
 
         // HACK: AvaloniaEdit.TextMate colors on a background thread and repaints only lines it already knows are
@@ -126,24 +137,67 @@ public sealed partial class MainWindow : Window
             Avalonia.Threading.DispatcherPriority.Background);
     }
 
-    // Runs on every change. One pass over the text, so it stays quick for the files this demo is meant for.
-    private void UpdateValidity()
-    {
-        Json5Check check = Json5Check.Of(_editor.Document.Text);
+    /// <summary>How long the text must rest before it is scanned again, so typing is never held up.</summary>
+    public TimeSpan ScanDelay { get; set; } = TimeSpan.FromMilliseconds(300);
 
-        if (check.IsValid)
+    /// <summary>The latest scan, finished when its result is shown (or dropped because the text changed again).</summary>
+    public Task ScanTask { get; private set; } = Task.CompletedTask;
+
+    // Each edit cancels the scan before it. The scan runs off the UI thread on a copy of the text, and its result is
+    // shown only if the text has not changed since, because its positions would be wrong otherwise.
+    private void ScheduleScan(TimeSpan delay)
+    {
+        _scanCancel?.Cancel();
+        _scanCancel = new CancellationTokenSource();
+        ScanTask = ScanAsync(delay, _scanCancel.Token);
+    }
+
+    private async Task ScanAsync(TimeSpan delay, CancellationToken cancel)
+    {
+        try
         {
-            _errorOffset = null;
+            if (delay > TimeSpan.Zero)
+            {
+                await Task.Delay(delay, cancel);
+            }
+
+            string text = _editor.Document.Text;
+            Json5Problems problems = await Task.Run(() => Json5Problems.Of(text, cancel), cancel);
+            cancel.ThrowIfCancellationRequested();
+            ShowProblems(problems);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private void ShowProblems(Json5Problems problems)
+    {
+        _problems = problems;
+        _underline.Set(problems.List);
+        _editor.TextArea.TextView.InvalidateLayer(_underline.Layer);
+
+        if (problems.IsValid)
+        {
+            _problemPanel.IsVisible = false;
+            _problemList.ItemsSource = null;
             _validity.Cursor = Cursor.Default;
             _validity.Text = "Valid JSON5";
             return;
         }
 
-        _errorOffset = check.CharOffset;
+        _problemPanel.IsVisible = true;
+        _problemList.ItemsSource = problems.List.Select(p => $"Line {LineOf(p)}, column {ColumnOf(p)}: {p.Message}").ToList();
         _validity.Cursor = new Cursor(StandardCursorType.Hand);
-        TextLocation location = _editor.Document.GetLocation(check.CharOffset);
-        _validity.Text = $"Line {location.Line}, column {location.Column}: {check.Reason}";
+
+        string more = problems.IsTruncated ? $" (first {problems.List.Count} errors shown)"
+            : problems.List.Count > 1 ? $" (+{problems.List.Count - 1} more)" : "";
+        _validity.Text = $"Line {LineOf(problems.List[0])}, column {ColumnOf(problems.List[0])}: {problems.List[0].Message}{more}";
     }
+
+    private int LineOf(Json5Problem problem) => _editor.Document.GetLocation(problem.CharOffset).Line;
+
+    private int ColumnOf(Json5Problem problem) => _editor.Document.GetLocation(problem.CharOffset).Column;
 
     private void UpdateTitle()
     {
@@ -490,14 +544,30 @@ public sealed partial class MainWindow : Window
 
     private void GoToError()
     {
-        if (_errorOffset is not { } offset)
+        if (_problems.List.Count > 0)
         {
-            return;
+            MoveCaretTo(_problems.List[0], focusEditor: true);
         }
+    }
 
-        _editor.CaretOffset = offset;
+    private void GoToSelectedProblem(bool focusEditor)
+    {
+        if (_problemList.SelectedIndex is >= 0 and var index && index < _problems.List.Count)
+        {
+            MoveCaretTo(_problems.List[index], focusEditor);
+        }
+    }
+
+    // The list keeps the focus while it is moved through with the keys; a click hands it to the text.
+    private void MoveCaretTo(Json5Problem problem, bool focusEditor)
+    {
+        _editor.CaretOffset = Math.Min(problem.CharOffset, _editor.Document.TextLength);
         _editor.TextArea.Caret.BringCaretToView();
-        _editor.TextArea.Focus();
+
+        if (focusEditor)
+        {
+            _editor.TextArea.Focus();
+        }
     }
 
     private async void OnNew(object? sender, RoutedEventArgs e) => await NewAsync();

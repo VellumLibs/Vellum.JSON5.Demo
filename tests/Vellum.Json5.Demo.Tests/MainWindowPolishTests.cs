@@ -46,6 +46,7 @@ public sealed class MainWindowPolishTests : IDisposable
     {
         MainWindow window = Show();
         await window.OpenFileAsync(path);
+        await window.ScanTask;
         Dispatcher.UIThread.RunJobs();
         Editor(window).TextArea.Focus();
         return window;
@@ -350,7 +351,7 @@ public sealed class MainWindowPolishTests : IDisposable
 
         Window dialog = Assert.Single(window.OwnedWindows);
         string message = dialog.GetVisualDescendants().OfType<TextBlock>().First().Text!;
-        Assert.Contains("Vellum.Json5 2.0.0", message);
+        Assert.Contains("Vellum.Json5 2.1.0", message);
         Assert.Contains("MIT", message);
         Assert.Contains("packages/LICENSE.md", message);
         dialog.Close();

@@ -28,7 +28,7 @@ To open a file at the start, add it after `--`. Without one, the app shows a tou
 
 | In the app | What the library does |
 | --- | --- |
-| The message at the right of the status bar | Reads the whole text and reports the first error. Click it to go there. |
+| The error list and the message at the right of the status bar | Scans the whole text and reports every syntax error with how to fix it. Click one to go there. |
 | **Rewrite** | Writes the text as indented, pretty or compact JSON5, as JSON with comments, or as plain JSON |
 | **Rewrite > Compare with the original** | Loads the text with its comments and writes it again, side by side |
 | **Comments** | Exports plain JSON and a comment file, and merges them back |
@@ -48,8 +48,8 @@ To open a file at the start, add it after `--`. Without one, the app shows a tou
 - **File > Revert** reads the open file or sample again.
 - Files must be UTF-8. Saving keeps the byte order mark and line endings.
 - The dot in the status bar is green when there is nothing to save and yellow when there is.
-- Highlighting marks errors it can see in a single token. It does not parse, so a missing or extra comma may go
-  unmarked; the status bar message catches those.
+- Highlighting marks errors it can see in a single token. It does not parse; the wavy underlines and the error list,
+  which scan the whole text, catch the rest.
 
 ## Samples
 
@@ -65,7 +65,7 @@ To open a file at the start, add it after `--`. Without one, the app shows a tou
 
 | Path | What |
 | --- | --- |
-| `src/Vellum.Json5.Demo/Json5Check.cs` | Reading token by token, and error positions |
+| `src/Vellum.Json5.Demo/Json5Problems.cs` | Scanning for every error, and error positions |
 | `src/Vellum.Json5.Demo/Json5Rewrite.cs` | Loading and writing a document |
 | `src/Vellum.Json5.Demo/Json5CommentFiles.cs` | Comments kept apart from the data |
 | `src/Vellum.Json5.Demo/Grammar/` | The TextMate grammar used for highlighting |
@@ -78,4 +78,5 @@ Report problems with the demo or the library in [issues](https://github.com/Vell
 ## License
 
 The demo is MIT licensed: see [LICENSE.md](LICENSE.md). The library's package in `packages/` is not open source: see
-[packages/LICENSE.md](packages/LICENSE.md). Other components: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[packages/LICENSE.md](packages/LICENSE.md). What changed in it: [packages/CHANGELOG.md](packages/CHANGELOG.md).
+Other components: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

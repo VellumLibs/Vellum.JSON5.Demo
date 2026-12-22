@@ -66,6 +66,10 @@
         <TextBlock Name="Status" TextTrimming="PrefixCharacterEllipsis" />
       </DockPanel>
     </Border>
+    <!-- Every error the scanner found; hidden while the text is valid. -->
+    <Border Name="ProblemPanel" DockPanel.Dock="Bottom" Classes="bar" BorderThickness="0,1,0,0" IsVisible="False">
+      <ListBox Name="Problems" MaxHeight="140" />
+    </Border>
     <edit:TextEditor Name="Editor"
                      FontFamily="Cascadia Mono,Consolas,Menlo,monospace"
                      ShowLineNumbers="True"
